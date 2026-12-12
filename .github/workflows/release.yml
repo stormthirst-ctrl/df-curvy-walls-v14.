@@ -1,0 +1,63 @@
+# Builds the module zips whenever you publish a GitHub Release.
+# Tag the release like v13.0.1 - the tag (minus the "v") becomes the module version.
+name: Release
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Work out version and URLs
+        id: info
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          echo "version=${TAG#v}" >> "$GITHUB_OUTPUT"
+          echo "base=https://github.com/${GITHUB_REPOSITORY}" >> "$GITHUB_OUTPUT"
+
+      - name: Stamp manifests
+        env:
+          VERSION: ${{ steps.info.outputs.version }}
+          TAG: ${{ steps.info.outputs.tag }}
+          BASE: ${{ steps.info.outputs.base }}
+        run: |
+          LATEST="$BASE/releases/latest/download"
+          # Curvy Walls: version comes from the release tag
+          jq --arg v "$VERSION" --arg base "$BASE" --arg latest "$LATEST" \
+             --arg dl "$BASE/releases/download/$TAG/df-curvy-walls.zip" '
+            .version = $v | .url = $base | .manifest = ($latest + "/module.json") | .download = $dl
+            | .bugs = ($base + "/issues") | .readme = ($base + "#readme")
+            | .changelog = ($base + "/blob/main/CHANGELOG.md") | .license = ($base + "/blob/main/LICENSE")
+            | .relationships.requires |= map(if .id == "lib-df-buttons" then .manifest = ($latest + "/lib-df-buttons.json") else . end)
+          ' module.json > module.tmp && mv module.tmp module.json
+          # Button library: keeps its own version, hosted on the same release
+          jq --arg base "$BASE" --arg latest "$LATEST" \
+             --arg dl "$BASE/releases/download/$TAG/lib-df-buttons.zip" '
+            .url = $base | .manifest = ($latest + "/lib-df-buttons.json") | .download = $dl
+            | .bugs = ($base + "/issues") | .license = ($base + "/blob/main/LICENSE")
+          ' lib-df-buttons/module.json > lib.tmp && mv lib.tmp lib-df-buttons/module.json
+
+      - name: Build zips
+        run: |
+          zip -r df-curvy-walls.zip module.json LICENSE README.md CHANGELOG.md src common libs css lang \
+              -x "src/types.d.ts"
+          cp LICENSE lib-df-buttons/LICENSE
+          (cd lib-df-buttons && zip -r ../lib-df-buttons.zip .)
+          cp lib-df-buttons/module.json lib-df-buttons.json
+
+      - name: Attach files to the release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            module.json
+            df-curvy-walls.zip
+            lib-df-buttons.json
+            lib-df-buttons.zip
