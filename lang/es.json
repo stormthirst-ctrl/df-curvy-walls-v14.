@@ -1,0 +1,33 @@
+{
+	"I18N": {
+		"LANGUAGE": "Español",
+		"MAINTAINERS": "@Viriato139ac#0342"
+	},
+	"df-curvy-walls": {
+		"errorLibWrapperMissing": "'DF Curvy Walls' requiere el módulo 'libWrapper'. Por favor, instale y active 'libWrapper'",
+		"cubic": "Curva cúbica Bézier",
+		"quadratic": "Curva cuadrática Bézier",
+		"circle": "Curva elíptica",
+		"rectangle": "Rectángulo",
+		"increment": "Aumentar número de segmentos",
+		"decrement": "Disminuir número de segmentos",
+		"apply": "Añadir curva a la capa",
+		"cancel": "Descartar curva",
+		"cubic_lock_handles": "Ajustar controles de curva a extremos de línea",
+		"ellipse_close": "Cerrar círculo al recortar",
+		"ellipse_finish_slice": "Completar con un segmento adicional para ajustar al ángulo de corte",
+		"ellipse_increment": "Aumentar paso (número de divisiones del circulo; disminuirá el ángulo de corte)",
+		"ellipse_decrement": "Disminuir paso (número de divisiones del círculo; aumentará el ángulo de corte)",
+		"trace_curve_with_points": "Coloque puntos en el lienzo para generar una curva",
+		"SettingDropKey_Name":"Tecla de la herramienta de posicionado",
+		"SettingDropKey_Hint":"La tecla que hay que mantener presionada al hacer clic en algún punto del tablero para posicionar la herramienta que se ha configurado",
+		"SettingDropKey_OptionAlt": "Alt",
+		"SettingDropKey_OptionCtrl": "Ctrl",
+		"SettingSmallHandlesName": "Usar etiquetas y palancas de control preciso",
+		"SettingSmallHandlesHint": "Reduce el tamaño de las palancas redondeadas para mover herramientas, además de las etiquetas mostradas",
+		"pointmapapply": "Generar herramienta de posicionado a partir de puntos",
+		"pointmap_quad": "Debe colocar 3 puntos para generar una curva cuadrática Bézier.<br>Ctrl + clic para borrar un punto. Clic + arrastrar para mover un punto",
+		"pointmap_circ": "Debe colocar de 2 a 3 puntos para generar una elipse.<br>Ctrl + clic para borrar un punto. Clic + arrastrar para mover un punto",
+		"pointmap_rect": "Debe colocar de 2 a 4 puntos para generar un rectángulo.<br>Ctrl + clic para borrar un punto. Clic + arrastrar para mover un punto"
+	}
+}

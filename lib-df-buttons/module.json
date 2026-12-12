@@ -1,0 +1,44 @@
+{
+	"id": "lib-df-buttons",
+	"title": "Library: DF Module Buttons",
+	"version": "13.1.2",
+	"description": "Library that provides a way for modules to register controls outside of the scene layer controls",
+	"authors": [
+		{
+			"name": "flamewave000",
+			"discord": "flamewave000",
+			"url": "https://github.com/flamewave000"
+		},
+		{
+			"name": "stormthirst-ctrl",
+			"url": "https://github.com/stormthirst-ctrl"
+		}
+	],
+	"compatibility": {
+		"minimum": 13,
+		"verified": "14.371"
+	},
+	"library": true,
+	"esmodules": [
+		"src/ControlManager.mjs",
+		"src/lib-df-buttons.mjs",
+		"common/fvtt.mjs"
+	],
+	"url": "https://github.com/stormthirst-ctrl/df-curvy-walls-v14",
+	"license": "https://github.com/stormthirst-ctrl/df-curvy-walls-v14/blob/main/LICENSE",
+	"manifest": "https://github.com/stormthirst-ctrl/df-curvy-walls-v14/releases/latest/download/lib-df-buttons.json",
+	"download": "https://github.com/stormthirst-ctrl/df-curvy-walls-v14/releases/download/v13.0.1/lib-df-buttons.zip",
+	"readme": "https://github.com/stormthirst-ctrl/df-curvy-walls-v14#readme",
+	"changelog": "https://github.com/stormthirst-ctrl/df-curvy-walls-v14/blob/main/lib-df-buttons/CHANGELOG.md",
+	"bugs": "https://github.com/stormthirst-ctrl/df-curvy-walls-v14/issues",
+	"media": [
+		{
+			"type": "cover",
+			"url": "https://raw.githubusercontent.com/flamewave000/dragonflagon-fvtt/master/.assets/lib-df-buttons/cover.png"
+		},
+		{
+			"type": "icon",
+			"url": "https://raw.githubusercontent.com/flamewave000/dragonflagon-fvtt/master/.assets/logo.png"
+		}
+	]
+}

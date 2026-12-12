@@ -1,0 +1,25 @@
+{
+	"df-curvy-walls": {
+		"errorLibWrapperMissing": "'DF Curvy Walls' nécessite le module 'libWrapper'. Veuillez installer et activer 'libWrapper'.",
+		"cubic": "Courbe de Bézier cubique",
+		"quadratic": "Courbe de Bézier Quadratique",
+		"circle": "Courbe Ellipse",
+		"rectangle": "Rectangle",
+		"increment": "Augmenter les segments",
+		"decrement": "Diminuer les segments",
+		"apply": "Appliquer des murs courbes au calque",
+		"cancel": "Effacer l'outil",
+		"cubic_lock_handles": "Link Curve Controls to Line Ends",
+		"ellipse_close": "Fermer cercle lorsque découpé en tranches",
+		"ellipse_finish_slice": "Ajouter un mur court au point de coupe",
+		"ellipse_increment": "Augmenter la taille du pas d'angle",
+		"ellipse_decrement": "Diminuer la taille du pas d'angle",
+		"trace_curve_with_points": "Placez des points sur le canevas pour générer une courbe",
+		"SettingSmallHandlesName": "Utilisez de petites poignées de contrôle et des étiquettes",
+		"SettingSmallHandlesHint": "Réduisez la taille des poignées rondes de déplacement d'un outil ainsi que les libellés affichés.",
+		"pointmapapply": "Générer le placement d'outil à partir de points",
+		"pointmap_quad": "Vous devez placer 3 points pour générer une courbe Quadratique de Bézier.<br>Ctrl + Clic pour supprimer un point. Cliquez + Faites glisser pour déplacer un point.",
+		"pointmap_circ": "Vous devez placer 2 à 3 points pour générer un Ellipse.<br>Ctrl + Clic pour supprimer un point. Cliquez + Faites glisser pour déplacer un point.",
+		"pointmap_rect": "Vous devez placer 2 à 4 points pour générer un Rectangle.<br>Ctrl + Clic pour supprimer un point. Cliquez + Faites glisser pour déplacer un point."
+	}
+}
